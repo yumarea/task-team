@@ -13,9 +13,9 @@ Honor explicit requests for team execution or independent subagent review. `组�
 
 ## Run the team
 
-1. The main assistant owns the request through delivery. Open the first substantive reply with the main assistant's active roles and why they are needed, using `Active roles: role (reason)` or `当前角色：角色（原因）` in the user's language. Select the smallest useful team.
+1. The main assistant owns the request through delivery. Open the first substantive reply with the main assistant's active roles and why they are needed, using `Active roles: role (reason)` or `当前角色：角色（原因）` in the user's language. Size the team to the task. One execution subagent and one independent reviewer are sufficient when one execution assignment covers the work. Add execution subagents only for distinct assignments that materially benefit from separate execution.
 2. Read the [team workflow](references/workflow.md) and use the [task record template](assets/task-record.md) to capture the request, requirements, owners, and review evidence.
-3. Give fresh execution subagents self-contained assignments. Collect their work and synthesize the requested deliverable. Then start a fresh reviewer who did not participate in execution, integration, or writing. Give the reviewer the original request, plan, sources, and integrated deliverable. Resolve material findings and have the reviewer check the revised result before delivery.
+3. Give each execution subagent a fresh context and a self-contained assignment. Collect the resulting work and synthesize the requested deliverable. Then start a fresh reviewer who did not participate in execution, integration, or writing. Give the reviewer the original request, plan, sources, and integrated deliverable. Resolve material findings and have the reviewer check the revised result before delivery.
 4. Show who actually did the work. Start the final answer with your roles and reasons, briefly credit execution contributors, and identify the reviewer and review outcome. Disclose any delegation or independent review that the host could not perform.
 
 Use the host's available delegation tools. Follow project instructions and approval boundaries. AICG is optional. For AICG-managed work or an explicit AICG receipt request, read the [AICG adapter](references/aicg.md) when using an installed compatible CLI.

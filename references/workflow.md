@@ -3,7 +3,7 @@
 ## Plan and delegate
 
 - Preserve the original request verbatim. Give each explicit deliverable, constraint, and requested decision an ID, a verbatim quote, and an observable acceptance criterion. Check coverage against the whole request. Record assumptions, unavailable sources, and blocked decisions.
-- Assign each requirement one accountable owner. Group requirements when the same role and sources can address them. The coordinator can own tightly coupled work. Keep the independent reviewer out of execution and writing.
+- Assign each requirement one accountable owner. Group requirements into one execution assignment when one subagent can cover them. Add another execution subagent only when a separate assignment brings a material benefit, such as parallel work on independent inputs or distinct expertise. The coordinator can own tightly coupled work. Keep the independent reviewer out of execution and writing.
 - Give each execution agent its role, requirement IDs and criteria, relevant sources, permitted actions, expected output, and any dependencies. Set non-overlapping ownership for shared files. Give each agent a fresh context and a descriptive task name if the host supports them. Dispatch independent assignments in parallel when supported. Subagents stay within their packets.
 - Ask each execution agent for its result, supporting evidence, and unresolved gaps. Record the actual host actor identifiers if the host provides them. Pair a visible host nickname with the actual assignment when announcing the agent. Keep raw IDs in the task record.
 
