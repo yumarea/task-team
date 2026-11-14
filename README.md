@@ -4,10 +4,24 @@ Task Team is an Agent Skill for coordinating subagents and independently reviewi
 
 ## Install
 
-Place the Skill folder under a Skill root supported by your client. For example, clone it to `~/.codex/skills/task-team` for personal use in Codex:
+For Cursor, import this repository as a local plugin from Customize after cloning it:
 
 ```sh
-git clone https://github.com/YangYuHai-7/task-team.git ~/.codex/skills/task-team
+git clone https://github.com/yumarea/task-team.git
+```
+
+For other clients, place the repository in a Skill root. For example, clone it to `~/.codex/skills/task-team` for personal use in Codex:
+
+```sh
+git clone https://github.com/yumarea/task-team.git ~/.codex/skills/task-team
+```
+
+The npm package contains the Skill and its supporting files. Add it to your project, then copy the installed package folder into a Skill root your client reads, such as `.agents/skills/task-team` for Codex. Installing the package places the files under `node_modules/task-team`.
+
+```sh
+npm install --save-dev task-team
+mkdir -p .agents/skills
+cp -R node_modules/task-team .agents/skills/task-team
 ```
 
 The Skill description lets clients discover it from the task itself. In clients that use project or user instructions for routing, direct the assistant to assess each task and use Task Team automatically for nontrivial work or when delegation can materially improve speed or quality. AICG-managed repositories can get the Skill through the AICG initialization and sync flow. If a project already has a manually installed copy at the generated client path, move it to the client’s user-level Skill directory before running AICG.

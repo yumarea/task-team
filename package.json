@@ -1,0 +1,23 @@
+{
+  "name": "task-team",
+  "version": "0.1.0",
+  "description": "An Agent Skill for coordinating subagents and independently reviewing their integrated work.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yumarea/task-team.git"
+  },
+  "homepage": "https://github.com/yumarea/task-team#readme",
+  "bugs": {
+    "url": "https://github.com/yumarea/task-team/issues"
+  },
+  "keywords": ["agent-skills", "subagents", "delegation", "code-review"],
+  "files": [
+    "SKILL.md",
+    "assets/task-record.md",
+    "assets/team-plan.json",
+    "assets/team-receipt.json",
+    "references/aicg.md",
+    "references/workflow.md"
+  ]
+}

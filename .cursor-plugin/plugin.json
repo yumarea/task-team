@@ -1,0 +1,13 @@
+{
+  "name": "task-team",
+  "version": "0.1.0",
+  "description": "Coordinate subagents and have an independent reviewer check the integrated result.",
+  "author": {
+    "name": "yumarea"
+  },
+  "homepage": "https://github.com/yumarea/task-team",
+  "repository": "https://github.com/yumarea/task-team",
+  "license": "Apache-2.0",
+  "keywords": ["agent-skills", "subagents", "delegation", "code-review"],
+  "logo": "assets/logo.svg"
+}
