@@ -4,13 +4,13 @@ Task Team is an Agent Skill for coordinating subagents and independently reviewi
 
 ## Install
 
-Place the Skill folder under a Skill root supported by your client. For example, clone it to `~/.codex/skills/task-team` for personal use in Codex, or to `.agents/skills/task-team` in a Codex project:
+Place the Skill folder under a Skill root supported by your client. For example, clone it to `~/.codex/skills/task-team` for personal use in Codex:
 
 ```sh
 git clone https://github.com/YangYuHai-7/task-team.git ~/.codex/skills/task-team
 ```
 
-For automated routing of complex tasks, enable team routing in your client or project instructions. AICG-managed repositories can get the Skill through the AICG initialization and sync flow.
+For automated routing of complex tasks, enable team routing in your client or project instructions. AICG-managed repositories can get the Skill through the AICG initialization and sync flow. If a project already has a manually installed copy at the generated client path, move it to the client’s user-level Skill directory before running AICG.
 
 ## Use
 
