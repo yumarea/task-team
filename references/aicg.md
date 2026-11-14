@@ -4,7 +4,7 @@ Use the installed `aicg team` command in AICG-managed projects where available, 
 
 ## Check the plan
 
-Copy the [plan template](../assets/team-plan.json) into a permitted working folder as `team-plan.json`. Replace its synthetic example with the real task and assignments. Record the user brief verbatim and use contiguous verbatim quotes from it. With bare `组队`, use the verbatim active task request and applicable user clarifications as the brief. Record the routing instruction separately. Give each requirement exactly one owner. Use lowercase hyphenated identifiers starting with a letter. The CLI reserves `delivery-reviewer` as its review role.
+Copy the [plan template](../assets/team-plan.json) into a permitted working folder as `team-plan.json`. Replace its synthetic example with the real task and assignments. Record the user brief verbatim and use contiguous verbatim quotes from it. If a team instruction refers to an active task, use the verbatim active task request and applicable user clarifications as the brief. Record the team instruction separately. Give each requirement exactly one owner. Use lowercase hyphenated identifiers starting with a letter. The CLI reserves `delivery-reviewer` as its review role.
 
 From the folder containing the plan, run:
 

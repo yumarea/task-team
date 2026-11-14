@@ -2,7 +2,7 @@
 
 ## Original request
 
-<Verbatim task request and applicable user clarifications. Record a bare 组队 separately as the routing instruction.>
+<Verbatim task request and applicable user clarifications. If the team instruction refers to an active task, record the team instruction separately.>
 
 ## Requirements and owners
 

@@ -14,8 +14,6 @@ For automated routing of complex tasks, enable team routing in your client or pr
 
 ## Use
 
-- Say `组队：<任务>` to start a team for a new task.
-- Say `组队` to team up on the current deliverable.
-- Ask to work solo to keep a task in the main context.
+Ask in any language to team up, delegate work to subagents, or have a separate subagent review the result. For example, “Have two agents split the research” and “安排独立子代理复核这份方案” activate Task Team. You can also say `组队：<任务>` for a new task or just `组队` to use the active deliverable. Ask for solo execution if you want the main assistant to work alone.
 
 The client runs the subagents. The Skill's [workflow](references/workflow.md) and [record template](assets/task-record.md) work without a CLI. A compatible AICG CLI can also check plans and review receipts using the [optional adapter](references/aicg.md).
