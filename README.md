@@ -10,10 +10,10 @@ Place the Skill folder under a Skill root supported by your client. For example,
 git clone https://github.com/YangYuHai-7/task-team.git ~/.codex/skills/task-team
 ```
 
-For automated routing of complex tasks, enable team routing in your client or project instructions. AICG-managed repositories can get the Skill through the AICG initialization and sync flow. If a project already has a manually installed copy at the generated client path, move it to the client’s user-level Skill directory before running AICG.
+The Skill description lets clients discover it from the task itself. In clients that use project or user instructions for routing, direct the assistant to assess each task and use Task Team automatically for nontrivial work or when delegation can materially improve speed or quality. AICG-managed repositories can get the Skill through the AICG initialization and sync flow. If a project already has a manually installed copy at the generated client path, move it to the client’s user-level Skill directory before running AICG.
 
 ## Use
 
-Ask in any language to team up, delegate work to subagents, or have a separate subagent review the result. For example, “Have two agents split the research” and “安排独立子代理复核这份方案” activate Task Team. You can also say `组队：<任务>` for a new task or just `组队` to use the active deliverable. Ask for solo execution if you want the main assistant to work alone.
+Describe what you want done in any language. Task Team applies when the work is nontrivial or when splitting it up can materially improve speed or quality. For example, ask for a recommendation that weighs competing proposals against several sources and constraints. A quick fact check or a small edit goes directly to the main assistant. You can still explicitly ask for a team, say `组队`, or ask the assistant to work solo.
 
 The client runs the subagents. The Skill's [workflow](references/workflow.md) and [record template](assets/task-record.md) work without a CLI. A compatible AICG CLI can also check plans and review receipts using the [optional adapter](references/aicg.md).

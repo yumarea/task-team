@@ -1,15 +1,15 @@
 ---
 name: task-team
-description: Coordinate work across subagents and independently review the integrated result. Use when the user asks in any language to form a team, delegate parts of a task, or arrange independent subagent review, including requests phrased without the Skill name. Also use for complex tasks when automatic team routing is enabled. Handle questions about teaming, quoted examples, and solo requests directly.
+description: Coordinate subagents on nontrivial tasks or when dividing work can materially improve speed or quality. Assess the task itself in any language and start automatically. Also honor explicit requests for team execution or independent subagent review. Handle straightforward work and solo requests directly.
 ---
 
 # Task Team
 
 ## When to use
 
-Follow the intent of the request in its conversation context, in any language. A request to work as a team, delegate work to subagents, or have a separate subagent review the result activates the workflow. For example, “把分析和核验分给两个子代理”, “Have two agents split the work”, and “複数のエージェントに分担させて” are team requests. `组队` and `AICG Team` remain shortcuts. Generic requests to break work into steps, do work in parallel, or double-check a result need context that indicates delegation or independent review. Questions about teaming and quoted examples are handled directly. Honor requests to work solo and any explicit limits on who does the work.
+Judge the work the user is asking for in its conversation context, in any language. Start Task Team automatically when the work is nontrivial, or when delegation or independent review can materially improve speed or quality. Examples include evaluating a new proposal that needs research and a feasibility check, comparing several sources to make a consequential recommendation, or changing a feature across several parts of a system. Choose the smallest useful team. A new idea that only needs a quick reaction, a factual question, or a small edit can go directly to the main assistant. Reassess if the task grows.
 
-If the request names a new task, use it. If it only asks for a team or a review arrangement, use the active deliverable from the conversation. Ask what to deliver only when there is no active deliverable. When the user or project enables automatic team routing, also use the workflow for substantial independent workstreams or a material decision requiring distinct expertise. Reassess if scope grows.
+Honor explicit requests for team execution or independent subagent review. `组队` and `AICG Team` remain shortcuts. When the request changes how to work on the active deliverable, continue that deliverable. Ask what to deliver only if there is no task to act on. Handle questions about teaming and quoted examples directly. Honor requests to work solo and any explicit limits on who does the work.
 
 ## Run the team
 
