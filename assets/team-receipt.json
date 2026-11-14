@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "planDigest": "<plan digest returned by the CLI>",
+  "answerPath": "answer.md",
+  "answerSha256": "<SHA-256 of the reviewed answer bytes>",
+  "answerAuthorId": "host-1",
+  "contributors": [
+    {
+      "roleId": "venue-evaluator",
+      "actorId": "execution-context-1"
+    }
+  ],
+  "review": {
+    "actorId": "review-context-2",
+    "mode": "separate-context",
+    "roleChecks": [
+      {"roleId": "venue-evaluator", "status": "pass"}
+    ],
+    "requirementChecks": [
+      {
+        "requirementId": "compare",
+        "status": "pass",
+        "excerpt": "North Hall costs 4,600 with seating and AV. East Room costs 4,900 with seating. South Loft costs 5,500."
+      },
+      {
+        "requirementId": "recommend",
+        "status": "pass",
+        "excerpt": "Choose North Hall at 4,600 for the lowest price and included AV."
+      }
+    ],
+    "openIssues": []
+  }
+}

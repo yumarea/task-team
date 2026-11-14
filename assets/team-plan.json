@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "teamScope": "task",
+  "brief": "Compare the three venue quotes and recommend one within the 5,000 budget.",
+  "requirements": [
+    {
+      "id": "compare",
+      "quote": "Compare the three venue quotes",
+      "acceptance": "Compare all three on total cost and material inclusions, citing each quote."
+    },
+    {
+      "id": "recommend",
+      "quote": "recommend one within the 5,000 budget",
+      "acceptance": "Name one eligible venue with its total cost and the basis for selecting it, or explain why none qualifies."
+    }
+  ],
+  "assignments": [
+    {
+      "id": "venue-evaluator",
+      "title": "Venue quote evaluator",
+      "fit": "Compares the quotes on the same cost basis and applies the spending cap.",
+      "requirementIds": ["compare", "recommend"]
+    }
+  ]
+}
