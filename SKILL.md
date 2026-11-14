@@ -1,9 +1,17 @@
 ---
 name: task-team
-description: Coordinate subagents on nontrivial tasks or when dividing work can materially improve speed or quality. Assess the task itself in any language and start automatically. Also honor explicit requests for team execution or independent subagent review. Handle straightforward work and solo requests directly.
+description: Split substantial work among subagents and have a fresh reviewer check the combined result. Use automatically when a task is nontrivial or delegation or independent review would materially help. Also use for explicit requests to team up, delegate, or get independent subagent review, including 组队 and AICG Team. Handle simple or solo work directly.
 ---
 
 # Task Team
+
+## Quick start
+
+- **New task.** “Use task-team to compare these proposals and have a separate subagent review the recommendation.” In Chinese: “组队：比较这两套方案，汇总后请独立子智能体复核。”
+- **Current task.** “组队” continues the active deliverable with subagents.
+- **Solo.** “请你单独完成” keeps the task with the main assistant.
+
+Task Team uses the client's subagent tools and can run without AICG.
 
 ## When to use
 
