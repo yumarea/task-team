@@ -2,16 +2,17 @@
 
 ## Plan and delegate
 
-- Preserve the original request verbatim. Give each explicit deliverable, constraint, and requested decision an ID, a verbatim quote, and an observable acceptance criterion. Check coverage against the whole request. Record assumptions, unavailable sources, and blocked decisions.
-- Assign each requirement one accountable owner. Group requirements into one execution assignment when one subagent can cover them. Add another execution subagent only when a separate assignment brings a material benefit, such as parallel work on independent inputs or distinct expertise. The coordinator can own tightly coupled work. Keep the independent reviewer out of execution and writing.
-- Give each execution agent its role, requirement IDs and criteria, relevant sources, permitted actions, expected output, and any dependencies. Set non-overlapping ownership for shared files. Give each agent a fresh context and a descriptive task name if the host supports them. Dispatch independent assignments in parallel when supported. Subagents stay within their packets.
-- Ask each execution agent for its result, supporting evidence, and unresolved gaps. Record the actual host actor identifiers if the host provides them. Pair a visible host nickname with the actual assignment when announcing the agent. Keep raw IDs in the task record.
+- **Anchor brief.** Keep request verbatim; split deliverables, constraints, and decisions into IDs with verbatim quotes, observable criteria, and missing-baseline notes.
+- **Size & offload context.** One owner per req. Use `Lite Team` (1 executor + 1 reviewer) for 1–2 coupled files or short comparable docs. Use `Full Team` for many/large files (context offload) or 2+ major streams: keep raw files out of main, inspect paths/sizes only, pass parallel subagents disjoint pointers + a uniform compact return cap (fixed fields, length cap, verbatim quotes) to absorb heavy reading and speed synthesis.
+- **Minimal packets & anti-recursion.** Give executors only role, req IDs, criteria, disjoint paths/pointers, return cap, and this rule: stay in packet, never start nested teams, return `BLOCKED` if out of packet. Never pass chat logs or templates.
+- **Collisions & cycle cap.** Run coupled edits sequentially. Record actor IDs. Cap same-defect loops at 2 rounds; escalate `BLOCKED` if unresolved.
 
 ## Integrate and review
 
-- Check incoming work against its acceptance criteria. Reconcile conflicts against the sources before combining contributions into the requested deliverable. Record which contributors informed the integrated result.
-- After integration, start a fresh reviewer. Give the reviewer the original brief, plan, relevant sources, and the integrated version. Ask for a coverage check against the whole brief, per-requirement acceptance results with evidence, a check of role fit, and material issues. For each failed or blocked check, record why and what it affects.
-- Resolve recoverable findings. Give the reviewer the revised deliverable and enough context to verify the fixes and check whether they affected other requirements. Deliver the reviewed version. If you summarize a reviewed artifact, link it and keep claims within its findings.
-- If the host cannot delegate, complete the work you can in the main context and disclose who performed it. If no separate reviewer can run or return findings, record that limitation and describe the checks actually performed. Claim independent review only after a separate reviewer returns findings on the delivered version.
-
-Keep the task record with the deliverable or in permitted scratch space when appropriate. The workflow can run in chat if there is no writable workspace. Keep private sources and task records within their authorized scope.
+- **Synthesize first.** Reconcile parallel digests against criteria and merge into ONE unified deliverable before starting review (never pass raw concatenated dumps).
+- **Anti-rubber-stamp review.** Start a fresh `separate-context` reviewer (no authoring/editing) with brief, reqs, digests/sources, synthesized artifact, and runtime logs. Require:
+  1. **Per-req verdict** (`PASS`/`FAIL`/`NOT_RUN`/`BLOCKED`/`NOT_APPLICABLE`) with verbatim quotes from the **final reviewed artifact** or non-empty observed test/UI output. Bare `file:line`, praise, or silent `exit 0` with blank output/no assertion log is invalid (`NOT_RUN`/`FAIL`).
+  2. **Evidence class**: `static` (inspection/schema/type/lint), `runtime` (tests/simulated runs), `real-world` (live UI/E2E on final artifact). Never extrapolate `static` to `runtime`/`real-world`, nor `runtime`/mocks to `real-world`. Code/UI requires `runtime` proof (plus `real-world` when user flows/integrations are affected).
+  3. **Defect hunt**: flag omissions, conflicts, gaps, or role overlap. Never return `PASS`/`CLEARED` while unresolved defects or unverified gaps remain.
+- **Identity & post-edit invalidation.** Lock path+SHA-256 or build/commit/env ID. Any edit to artifact, code, config, or bound inputs after `PASS` invalidates `PASS` and forces targeted re-review on the new ID.
+- **5-state gate & recovery.** `FAIL`/`NOT_RUN`/`BLOCKED` block delivery; `NOT_APPLICABLE` needs reviewer confirmation. After interrupted parallel runs, check `git status`/timestamps and quarantine partial writes. For L2/L3 fallbacks, read [clients](clients.md).

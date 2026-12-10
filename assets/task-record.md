@@ -1,38 +1,29 @@
-# Task record
+# Task record (Full)
 
-## Original request
+## 1. Brief & anchors
+- **Request (verbatim):** <verbatim brief + clarifications; note separate active-work trigger>
+- **Scope & baseline:** <in-scope modules/pages; spec/design/data baseline>
+- **Final Artifact Identity:** <path+SHA-256, commit/tree, build ID, deployed versions + env>
 
-<Verbatim task request and applicable user clarifications. If the team instruction refers to an active task, record the team instruction separately.>
+## 2. Requirements
+| ID | Quote | Criterion | Req class | Owner |
+| --- | --- | --- | --- | --- |
+| `<id>` | `<quote>` | `<criterion>` | `<static\|runtime\|real-world>` | `<role>` |
 
-## Requirements and owners
+## 3. Execution packets (per assignment)
+- **Scope:** `<role>` | Reqs `<ids>` | Disjoint paths `<paths>` | Mode `<parallel|sequential>`
+- **Pointers & cap:** File pointers `<paths>` | Compact return cap `<e.g. <=1200 chars + quotes>`
+- **Guardrails:** Minimal inputs only (no chat logs); no nested teams; escalate `BLOCKED` if out of packet
+- **Outcome:** Actor `<host ID>` | Output `<refs>` | Gaps `<none|details>`
 
-| ID | Verbatim quote | Observable acceptance criterion | Accountable role |
-| --- | --- | --- | --- |
-| <id> | <quote> | <criterion> | <role> |
+## 4. Review & post-edit check
+- **Reviewer:** `<role/ID>` (`separate-context|same-context`) | Limits `<none|detail>`
+- **Reviewed ID:** `<must match Sec 1>` | Round `<1|2>` | Post-edit `<None|Invalidated>`
 
-## Execution packet
+| Req ID | Class | Verdict | Quoted evidence / output / blocker | Recheck |
+| --- | --- | --- | --- | --- |
+| `<id>` | `<class>` | `<PASS\|FAIL\|NOT_RUN\|BLOCKED\|NOT_APPLICABLE>` | `<evidence or reason>` | `<fix + ID>` |
 
-Repeat for each assignment.
-
-- Role and reason for assignment
-- Requirement IDs and acceptance criteria
-- Relevant sources, authorized actions, file scope, and dependencies
-- Expected result and supporting evidence
-- Actual actor ID, returned result, and unresolved issues
-
-## Review packet and results
-
-- Integrated deliverable and reviewed version
-- Original brief, plan, and source references
-- Reviewer and actual actor ID, if provided by the host
-- Review mode and any host limitations
-- Per-role fit checks and any omissions from the plan
-
-| Requirement ID | Result | Evidence or reason | Follow-up and recheck |
-| --- | --- | --- | --- |
-| <id> | <pass, fail, or blocked> | <source, excerpt, or reason> | <resolution and review result> |
-
-## Delivery
-
-- Reviewed deliverable and links
-- Actual contributions, unresolved issues, and verification limits
+## 5. Delivery gate
+- **Gate:** `<CLEARED | BLOCKED (FAIL/NOT_RUN/BLOCKED/unverified items)>`
+- **Credits & limits:** <links, contributors, reviewer outcome, disclosed limits>

@@ -1,29 +1,45 @@
 # Optional AICG receipt checks
 
-Use the installed `aicg team` command in AICG-managed projects where available, or when requested. Use the task-team workflow directly if the CLI is absent or lacks task-plan support. Disclose a missing check when requested or required by project rules. The CLI validates recorded coverage, answer bytes, and review records. The host runs the agents and the reviewer assesses the claims against the sources.
+AICG (`aicg team`) is strictly an **optional structural receipt adapter**. Core `task-team` gating—including independent review, Final Artifact Identity binding, Post-Edit Invalidation, and the 5-state delivery gate—runs natively without AICG.
+
+Use `aicg team` only in AICG-managed projects where a compatible CLI is installed, or when the user explicitly asks for an AICG plan/receipt check. If the CLI is missing or lacks `task-team` support, run the standard `task-team` workflow directly and note the omitted AICG receipt check only when required by project rules.
 
 ## Check the plan
 
-Copy the [plan template](../assets/team-plan.json) into a permitted working folder as `team-plan.json`. Replace its synthetic example with the real task and assignments. Record the user brief verbatim and use contiguous verbatim quotes from it. If a team instruction refers to an active task, use the verbatim active task request and applicable user clarifications as the brief. Record the team instruction separately. Give each requirement exactly one owner. Use lowercase hyphenated identifiers starting with a letter. The CLI reserves `delivery-reviewer` as its review role.
+Copy [team-plan.json](../assets/team-plan.json) into a permitted working directory as `team-plan.json`. Replace the sample with the verbatim task brief, contiguous verbatim quotes, requirement IDs, and one accountable owner per requirement (lowercase hyphenated IDs starting with a letter; `delivery-reviewer` is reserved by the CLI).
 
-From the folder containing the plan, run:
+Run from the folder containing `team-plan.json` (or via `npm exec --call "..."` for project-local installs):
 
 ```sh
 aicg team . --config team-plan.json --json
 ```
 
-If using an already installed project-local binary, run the same command through that installation. From the project root, a local npm installation can be used as `npm exec --call "aicg team . --config team-plan.json --json"`. If the files are in scratch space, pass the scratch folder as the command's root and keep the file arguments relative to it. Confirm `ready-for-host` and retain the returned `planDigest` before dispatch.
+Confirm `ready-for-host` and retain the returned `planDigest` before dispatching subagents. If scratch space is used, pass the scratch folder as the command root and keep paths relative to it.
 
 ## Check the reviewed delivery
 
-Save the reviewed answer or delivery summary as a nonempty UTF-8 text file alongside the plan. For a non-text artifact, the reviewer also reviews the artifact itself. Copy the [receipt template](../assets/team-receipt.json) as `team-receipt.json`. Replace the sample values with review results, the current plan digest, and the SHA-256 of the reviewed text bytes. Use the actual host actor identifiers consistently for the author, contributors, and reviewer. If an ID has unsupported characters, encode it consistently and reversibly, for example as `host:` followed by unpadded base64url. If you lack actual IDs, disclose the receipt limitation.
+Save the reviewed answer or a structured UTF-8 delivery summary as `answer.md` alongside the plan. For code, UI, or binary deliverables, `answer.md` must record the **Final Artifact Identity** (commit, build ID, or package SHA-256) and link the reviewed artifacts, while the reviewer inspects those actual artifacts—not only the summary text.
 
-Record a contributor for each role that contributed. Mark each real role and requirement check as `pass`, `fail`, or `blocked`. A passing requirement quotes a contiguous excerpt of the reviewed answer. For a failed or blocked check, replace the excerpt with a `reason`. Use `openIssues` for other unresolved findings. Use `separate-context` only for a reviewer who took no part in execution or writing. If the only review used the main context, record `same-context`.
+Copy [team-receipt.json](../assets/team-receipt.json) as `team-receipt.json`, populate `planDigest`, `answerSha256` (exact SHA-256 of the final `answer.md` bytes), actual host actor IDs (encode unsupported characters consistently, e.g., `host:<unpadded-base64url>`), contributors, and review findings.
+
+### Mapping core 5-state verdicts to CLI v1 (`pass` / `fail` / `blocked`)
+
+To preserve `schemaVersion: 1` compatibility with current `aicg team` CLI checks, map core `task-team` requirement verdicts as follows:
+
+| Core `task-team` verdict | `team-receipt.json` v1 `status` | Required receipt handling |
+| --- | --- | --- |
+| `PASS` | `pass` | Include a contiguous verbatim `excerpt` from `answer.md` matching the verified evidence. |
+| `FAIL` | `fail` | Replace `excerpt` with a concrete `reason` and list defects in `openIssues`. Delivery remains blocked. |
+| `NOT_RUN` | `blocked` | Replace `excerpt` with `reason: "[NOT_RUN] <pending check and owner>"`. Delivery remains blocked (`--enforce` exits `1`). |
+| `BLOCKED` | `blocked` | Replace `excerpt` with `reason: "[BLOCKED] <missing dependency/baseline and unblock condition>"`. Delivery remains blocked. |
+| `NOT_APPLICABLE` | *(prefer omitting from `team-plan.json`)* | Keep out-of-scope checks in `task-record.md` only and out of `team-plan.json`. If already frozen in `team-plan.json` before scope narrowing, either regenerate `team-plan.json` or record `status: "pass"` paired strictly with a verbatim `excerpt` quoting the reviewer-confirmed `"NOT_APPLICABLE (reviewer-confirmed): <rationale>"` statement in `answer.md` (never disguise it as an executed `PASS`). |
+
+Use `separate-context` only when the reviewer took zero part in execution, integration, or writing; use `same-context` if only a main-context self-check ran.
 
 ```sh
 aicg team . --config team-plan.json --evidence team-receipt.json --enforce --json
 ```
 
-- `delivery-checked` means the current recorded delivery passed the structural checks with a recorded separate reviewer.
-- `review-limited` means the recorded checks passed with a same-context review. `incomplete` indicates missing evidence, failing checks, overlapping actors in a claimed separate review, or open issues. Both exit 1 with `--enforce`.
-- Malformed input or a stale digest exits 2. Review the final version and update the receipt after material changes to the deliverable.
+- `delivery-checked` (exit `0`): structural receipt valid with a recorded `separate-context` reviewer.
+- `review-limited` or `incomplete` (exit `1` under `--enforce`): `same-context` review, missing evidence, `fail`/`blocked` checks, actor overlap, or non-empty `openIssues`.
+- Exit `2`: malformed JSON or stale `planDigest` / `answerSha256`. Any post-review edit to `answer.md` or the bound artifact invalidates the receipt and requires re-review plus receipt regeneration.

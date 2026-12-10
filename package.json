@@ -11,13 +11,20 @@
   "bugs": {
     "url": "https://github.com/yumarea/task-team/issues"
   },
-  "keywords": ["agent-skills", "subagents", "delegation", "code-review"],
+  "keywords": [
+    "agent-skills",
+    "subagents",
+    "delegation",
+    "code-review"
+  ],
   "files": [
     "SKILL.md",
+    "assets/task-record-compact.md",
     "assets/task-record.md",
     "assets/team-plan.json",
     "assets/team-receipt.json",
     "references/aicg.md",
+    "references/clients.md",
     "references/workflow.md"
   ]
 }

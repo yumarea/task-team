@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "planDigest": "<plan digest returned by the CLI>",
   "answerPath": "answer.md",
-  "answerSha256": "<SHA-256 of the reviewed answer bytes>",
+  "answerSha256": "<SHA-256 of the reviewed answer.md UTF-8 bytes>",
   "answerAuthorId": "host-1",
   "contributors": [
     {
@@ -24,10 +24,12 @@
       },
       {
         "requirementId": "recommend",
-        "status": "pass",
-        "excerpt": "Choose North Hall at 4,600 for the lowest price and included AV."
+        "status": "blocked",
+        "reason": "[NOT_RUN] Waiting for final confirmation on AV tax inclusion from venue B before sign-off."
       }
     ],
-    "openIssues": []
+    "openIssues": [
+      "Final Artifact Identity: commit/bundle NA (text-only summary); confirm AV tax quote before release."
+    ]
   }
 }
