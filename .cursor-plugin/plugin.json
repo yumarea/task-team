@@ -1,6 +1,6 @@
 {
   "name": "task-team",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Coordinate subagents and have an independent reviewer check the integrated result.",
   "author": {
     "name": "yumarea"
