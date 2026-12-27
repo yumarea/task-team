@@ -1,43 +1,47 @@
 # Task Team
 
-Task Team lets your AI assistant split a task among subagents and ask a separate reviewer to check the combined result. It works in any folder on a client that supports subagents. AICG is optional.
+Give Task Team a question, the material to review and the criteria for a good answer. Your assistant assigns separate parts to subagents, combines their findings and asks a fresh reviewer to check the result. The skill works without AICG. Independent review requires a client that can run a separate reviewer.
 
-## Quick start
+## Try it
 
-Install the Skill for your client using the instructions below, then paste either prompt into your assistant:
-
-> Use task-team to compare these proposals and have a separate subagent review the recommendation.
+> Use task-team to compare these two database migration proposals. Assign downtime and rollback analysis to different subagents. Combine their findings and have a fresh reviewer check the recommendation against both proposals.
 
 > 组队：比较这两套方案，汇总后请独立子智能体复核。
 
-To team up on a task already in progress, say `组队`. For solo work, say “请你单独完成”.
+Look for the combined recommendation and a review of that exact version. If your client can only run a self-check, the review stays open. To team up on work in progress, say `组队`. For solo work, say “请你单独完成”.
 
-## Install
+## Install with npm
 
-For Cursor, import this repository as a local plugin from Customize after cloning it:
+From the project root, use Bash or zsh to install the package and copy it from `node_modules` into the skill directory your client reads. This example uses `.agents/skills` and stops before copying if the skill folder already exists.
+
+```sh
+npm install --save-dev task-team &&
+mkdir -p .agents/skills &&
+mkdir .agents/skills/task-team &&
+cp -R node_modules/task-team/. .agents/skills/task-team/ &&
+grep -Fx 'name: task-team' .agents/skills/task-team/SKILL.md
+```
+
+The last command prints `name: task-team` when the entry file is in place. Open a new session in this project and check that your client lists `task-team` before trying a prompt.
+
+## Install with Git instead
+
+For Cursor, clone this repository and import the local plugin from Customize. The plugin manifest ships in the Git repository.
 
 ```sh
 git clone https://github.com/yumarea/task-team.git
 ```
 
-For other clients, place the repository in a Skill root. For example, clone it to `~/.codex/skills/task-team` for personal use in Codex:
+For personal use in Codex, clone the repository into your user skills directory.
 
 ```sh
 git clone https://github.com/yumarea/task-team.git ~/.codex/skills/task-team
 ```
 
-The npm package contains the Skill and its supporting files. Add it to your project, then copy the installed package folder into a Skill root your client reads, such as `.agents/skills/task-team` for Codex. Installing the package places the files under `node_modules/task-team`.
-
-```sh
-npm install --save-dev task-team
-mkdir -p .agents/skills
-cp -R node_modules/task-team .agents/skills/task-team
-```
-
-The Skill description lets clients discover it from the task itself. In clients that use project or user instructions for routing, direct the assistant to assess each task and use Task Team automatically for nontrivial work or when delegation can materially improve speed or quality. AICG-managed repositories can get the Skill through the AICG initialization and sync flow. If a project already has a manually installed copy at the generated client path, move it to the client’s user-level Skill directory before running AICG.
-
 ## When it runs
 
-Task Team applies automatically to nontrivial work or when delegation or independent review can materially improve the result. It also runs on explicit requests. A quick fact check or small edit goes directly to the main assistant.
+You can ask for Task Team explicitly. For automatic routing, use your client's project or user instructions to request delegation for complex tasks and independent review where it helps. The main assistant handles a quick fact check or small edit directly.
 
-The client runs the subagents. One execution subagent and one independent reviewer can cover a task with a single execution assignment. Larger teams are used when separate assignments add value. The Skill's [workflow](references/workflow.md) and [record template](assets/task-record.md) work without a CLI. A compatible AICG CLI can also check plans and review receipts using the [optional adapter](references/aicg.md).
+AICG can discover a skill you already installed. `aicg init` and `aicg sync` do not install Task Team. See [client capabilities](references/clients.md) for the review options your host supports.
+
+For a single assignment, one worker and one independent reviewer are enough. Add workers when they can take on separate tasks. The Skill's [workflow](references/workflow.md) and [record template](assets/task-record.md) work without a CLI. A compatible AICG CLI can also check plans and review receipts using the [optional adapter](references/aicg.md).

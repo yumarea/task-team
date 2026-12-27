@@ -1,7 +1,7 @@
 {
   "name": "task-team",
-  "version": "0.2.0",
-  "description": "An Agent Skill for coordinating subagents and independently reviewing their integrated work.",
+  "version": "0.2.1",
+  "description": "An Agent Skill for dividing work among subagents, combining their findings and asking an independent reviewer to check the final result.",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -15,7 +15,15 @@
     "agent-skills",
     "subagents",
     "delegation",
-    "code-review"
+    "code-review",
+    "aicg",
+    "multi-agent",
+    "parallel-tasks",
+    "independent-review",
+    "agent-orchestration",
+    "codex",
+    "claude-code",
+    "cursor"
   ],
   "files": [
     "SKILL.md",
